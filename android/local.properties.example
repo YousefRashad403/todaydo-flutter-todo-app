@@ -1,0 +1,2 @@
+# Copy to local.properties and set flutter.sdk to your Flutter SDK folder.
+flutter.sdk=/path/to/flutter
