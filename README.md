@@ -4,6 +4,8 @@ An Arabic-first to-do app for Android, built with Flutter. Add an idea, mark it 
 
 Built as a Mobile Computing course project, and kept small enough to actually finish.
 
+The written report walks through the whole app, file by file: **[docs/todaydo-report.pdf](docs/todaydo-report.pdf)**
+
 ## What it does
 
 - Add a task through a dialog built for Arabic input
@@ -17,8 +19,8 @@ Built as a Mobile Computing course project, and kept small enough to actually fi
 ## Stack
 
 - **Flutter 3 / Dart 3**
-- **Provider** for state, a single `ChangeNotifier` that owns the list
-- **Hive** (`hive`, `hive_flutter`) for offline storage, with a hand-written `TypeAdapter` for the `Todo` model
+- **Provider** for state: a single `ChangeNotifier` owns every read and write
+- **Hive** (`hive`, `hive_flutter`) for offline storage, with a hand-written `TypeAdapter` that turns a `Todo` into bytes and back
 - **Material 3**, themed with `ColorScheme.fromSeed` and a custom colour set
 - **Android only** (Kotlin host, package `com.example.todaydo`)
 
@@ -31,11 +33,19 @@ flutter pub get
 flutter run
 ```
 
-`android/local.properties` is not committed, because it holds the path to your own Flutter SDK. Copy the example and point it at yours, or let `flutter run` create it:
+Two things that are not in the repo, on purpose:
+
+- `android/local.properties` holds the path to your own Flutter SDK. Copy the example and point it at yours, or let `flutter run` create it:
 
 ```bash
 cp android/local.properties.example android/local.properties
 # then edit flutter.sdk to your SDK path
+```
+
+- On macOS or Linux the Gradle wrapper may arrive without its execute bit, because it was added through the browser. Once per clone:
+
+```bash
+chmod +x android/gradlew
 ```
 
 ## Project layout
@@ -43,8 +53,8 @@ cp android/local.properties.example android/local.properties
 ```
 lib/main.dart      the whole app: colours, model, Hive adapter, provider, UI
 android/           platform scaffolding, package com.example.todaydo
+docs/              the project report (PDF)
 pubspec.yaml       dependencies: provider, hive, hive_flutter
-analysis_options.yaml
 ```
 
 ## Notes
